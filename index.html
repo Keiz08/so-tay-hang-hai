@@ -2,6 +2,12 @@
 <html lang="vi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sổ tay hàng hải</title>
+<meta name="theme-color" content="#0d2b4e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
 <style>
 :root{--bg:#eef2f7;--card:#fff;--ink:#14202e;--mute:#5d6b7a;--line:#dde4ec;--blue:#0b77d6;--navy:#0d2b4e;--fs:16px}
 :root[data-theme=dark]{--bg:#0b131d;--card:#152232;--ink:#e6eef7;--mute:#93a5b8;--line:#263749;--blue:#3b9bea;color-scheme:dark}
@@ -636,4 +642,12 @@ const restoreB64=b=>restore(new TextDecoder().decode(Uint8Array.from(atob(b),c=>
 function backupView(v){v.append(el('div',{className:'card'},el('p',{textContent:'Lưu ghi chú, bài đã đánh dấu, cài đặt, số liệu công cụ và điểm ra một file. Khi khôi phục, ghi chú hiện có được giữ lại và nối thêm.'})),
 btn('💾 Lưu ra file',()=>{if(window.Android)Android.exportData(backupData());else{const a=el('a',{href:URL.createObjectURL(new Blob([backupData()],{type:'application/json'})),download:'haido-sao-luu.json'});a.click()}},'pri'),
 btn('📂 Khôi phục từ file',()=>{if(window.Android)Android.importData();else{const i=el('input',{type:'file'});i.onchange=()=>i.files[0].text().then(restore);i.click()}}))}
-</script></body></html>
+</script></script>
+<script>
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js');
+    });
+  }
+</script>
+</body></html></body></html>

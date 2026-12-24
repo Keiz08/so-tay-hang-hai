@@ -1,1 +1,0 @@
-# so-tay-hang-hai
